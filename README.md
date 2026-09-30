@@ -202,14 +202,28 @@ check-dnsseeds
 
 Sanity-check the DNS seeds used by Bitcoin Core.
 
+To check that each authoritative server replies from the IP address and UDP
+port that was queried (RFC 2181 section 4), use `--check-source`. The script
+traces the parent delegation with `dig`, then sends a direct UDP query to every
+IPv4 and IPv6 address of its nameservers. It warns if the child's NS records
+disagree with the parent delegation. A timeout or mismatched source is reported
+and causes a nonzero exit status. This check requires `dig` and `host`.
+
+The source check is optional because it probes every authoritative address
+directly. It takes longer than the default status check, and network routing
+or filtering can cause timeouts even when recursive lookups still succeed.
+
+Use `--seed` to limit the check to one seed:
+
 Usage:
 
 ```bash
 check-dnsseeds.py
-check-dnsseeds.py --seed seed.bitcoin.sprovoost.nl
+check-dnsseeds.py --check-source --seed seed.bitcoin.sprovoost.nl
 ```
 
-Use `--seed` to check one seed; the option can be repeated to check several.
+The source check observes replies from the public nameserver addresses it
+queries. It does not establish how any upstream or internal DNS service replies.
 
 Example output:
 
