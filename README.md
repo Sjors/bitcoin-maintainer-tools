@@ -206,7 +206,10 @@ Usage:
 
 ```bash
 check-dnsseeds.py
+check-dnsseeds.py --seed seed.bitcoin.sprovoost.nl
 ```
+
+Use `--seed` to check one seed; the option can be repeated to check several.
 
 Example output:
 
